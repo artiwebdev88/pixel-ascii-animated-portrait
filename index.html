@@ -1,0 +1,90 @@
+<html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080b12">
+  <title>Pixel × ASCII — Animated Portrait Studio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">CREATIVE CODE / 001</p>
+        <h1>Pixel <span>×</span> ASCII</h1>
+        <p class="subtitle">Turn a photo into a living digital portrait.</p>
+      </div>
+      <div class="status"><i></i> LIVE CANVAS</div>
+    </header>
+
+    <section class="workspace">
+      <div class="preview-column">
+        <div class="canvas-wrap" id="dropZone">
+          <canvas id="portrait" aria-label="Animated pixel and ASCII portrait"></canvas>
+          <div class="canvas-label label-original">ORIGINAL</div>
+          <div class="canvas-label label-effect">PIXEL + ASCII</div>
+          <div class="empty-state" id="emptyState">
+            <div class="upload-icon">＋</div>
+            <h2>Drop your image here</h2>
+            <p>or choose a photo below to begin</p>
+          </div>
+          <div class="drop-overlay" id="dropOverlay">DROP IMAGE TO UPLOAD</div>
+        </div>
+
+        <div class="compare-control">
+          <div class="compare-title">
+            <label for="compareRange">Before / After</label>
+            <output id="compareValue">100%</output>
+          </div>
+          <input id="compareRange" type="range" min="0" max="100" value="100">
+          <p class="hint">Drag the slider to reveal the original photo underneath the effect.</p>
+        </div>
+      </div>
+
+      <aside class="controls">
+        <p class="section-label">IMAGE SOURCE</p>
+        <label class="upload-button" for="imageInput">＋ Choose a photo</label>
+        <input id="imageInput" type="file" accept="image/*">
+        <p class="hint">Or drag and drop an image onto the preview.</p>
+
+        <div class="control-group">
+          <div class="control-heading"><label for="pixelSize">Pixel size</label><output id="pixelValue">8 px</output></div>
+          <input id="pixelSize" type="range" min="4" max="18" value="8">
+        </div>
+
+        <div class="control-group">
+          <div class="control-heading"><label for="asciiSize">ASCII density</label><output id="asciiValue">1×</output></div>
+          <input id="asciiSize" type="range" min="1" max="3" value="1">
+        </div>
+
+        <div class="control-group">
+          <p class="mini-label">COLOUR THEME</p>
+          <div class="themes" id="themes">
+            <button class="theme-chip active" data-theme="cyber" type="button"><i class="swatch cyber"></i>Cyber</button>
+            <button class="theme-chip" data-theme="sunset" type="button"><i class="swatch sunset"></i>Sunset</button>
+            <button class="theme-chip" data-theme="ocean" type="button"><i class="swatch ocean"></i>Ocean</button>
+            <button class="theme-chip" data-theme="violet" type="button"><i class="swatch violet"></i>Violet</button>
+            <button class="theme-chip" data-theme="mono" type="button"><i class="swatch mono"></i>Mono</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label class="toggle"><span>ASCII characters</span><input id="asciiToggle" type="checkbox" checked=""><b></b></label>
+          <label class="toggle"><span>Colour glow</span><input id="glowToggle" type="checkbox" checked=""><b></b></label>
+          <label class="toggle"><span>Scanline animation</span><input id="scanToggle" type="checkbox" checked=""><b></b></label>
+        </div>
+
+        <div class="action-row">
+          <button class="secondary-button" id="playButton" type="button">Ⅱ Pause</button>
+          <button class="secondary-button" id="resetButton" type="button">↺ Reset</button>
+        </div>
+        <button class="download-button" id="downloadButton" type="button">Download HD PNG ↗</button>
+        <p class="footnote">HD export renders at 3× resolution. Your photo stays in your browser.</p>
+      </aside>
+    </section>
+
+    <footer><span>HTML · CSS · JAVASCRIPT</span><span>MADE OF PIXELS &amp; CODE</span></footer>
+  </main>
+  <script src="script.js"></script>
+
+
+</body></html>
